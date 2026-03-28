@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casto Edward Malimali — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0e;
+    --ink-soft: #3a3a36;
+    --ink-muted: #888880;
+    --rule: #d8d6ce;
+    --accent: #c8502a;
+    --paper: #faf9f6;
+    --col-left: 200px;
+    --gap: 48px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { font-size: 15px; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ── Print / Export ── */
+  @media print {
+    body { background: #fff; }
+    .print-btn { display: none !important; }
+    .page { box-shadow: none; max-width: 100%; padding: 28mm 22mm; }
+    section { page-break-inside: avoid; }
+  }
+
+  /* ── Layout ── */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 72px 64px 80px;
+    position: relative;
+  }
+
+  /* ── Print Button ── */
+  .print-btn {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    cursor: pointer;
+    z-index: 100;
+    transition: background 0.2s, color 0.2s;
+  }
+  .print-btn:hover { background: var(--accent); }
+
+  /* ── Header ── */
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding-bottom: 32px;
+    border-bottom: 1.5px solid var(--ink);
+    margin-bottom: 48px;
+  }
+
+  .name-block {}
+
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 3.2rem;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .title-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 8px;
+  }
+
+  .contact-block {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    line-height: 1.9;
+    color: var(--ink-soft);
+  }
+
+  .contact-block a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .contact-block a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── Sections ── */
+  section {
+    display: grid;
+    grid-template-columns: var(--col-left) 1fr;
+    gap: 0 var(--gap);
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  section:nth-child(2) { animation-delay: 0.05s; }
+  section:nth-child(3) { animation-delay: 0.10s; }
+  section:nth-child(4) { animation-delay: 0.15s; }
+  section:nth-child(5) { animation-delay: 0.20s; }
+  section:nth-child(6) { animation-delay: 0.25s; }
+  section:nth-child(7) { animation-delay: 0.30s; }
+  section:nth-child(8) { animation-delay: 0.35s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .sec-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding-top: 3px;
+    position: sticky;
+    top: 24px;
+    align-self: start;
+  }
+
+  .sec-body {}
+
+  /* ── Divider ── */
+  .sec-body + .sec-body,
+  .entry + .entry {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ── Summary ── */
+  .summary {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+
+  /* ── Experience entries ── */
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .entry-role {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .entry-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+
+  .entry-org {
+    font-size: 0.92rem;
+    font-style: italic;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .entry ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .entry ul li {
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 3px;
+  }
+
+  .entry ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--rule);
+    font-size: 0.85rem;
+  }
+
+  /* ── Skills ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 32px;
+  }
+
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    padding: 3px 9px;
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+    transition: border-color 0.15s, color 0.15s;
+  }
+
+  .tag:hover { border-color: var(--accent); color: var(--accent); cursor: default; }
+
+  /* ── Education ── */
+  .edu-degree { font-size: 1.05rem; font-weight: 600; }
+  .edu-inst { font-style: italic; color: var(--accent); font-size: 0.92rem; }
+  .edu-year { font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--ink-muted); }
+
+  /* ── Certs ── */
+  .cert-list { list-style: none; }
+  .cert-list li {
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .cert-list li:last-child { border-bottom: none; }
+  .cert-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-muted);
+  }
+
+  /* ── Languages ── */
+  .lang-row {
+    display: flex;
+    gap: 32px;
+  }
+  .lang-item {}
+  .lang-name { font-weight: 600; font-size: 1rem; }
+  .lang-level { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ink-muted); letter-spacing: 0.12em; text-transform: uppercase; }
+
+  /* ── Competencies ── */
+  .comp-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .comp-item {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .comp-item::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── Footer rule ── */
+  .footer-rule {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-muted);
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">↓ Export PDF</button>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="name-block">
+      <h1 class="name">Casto <em>Edward</em><br>Malimali</h1>
+      <p class="title-tag">ICT Professional &amp; Software Developer</p>
+    </div>
+    <div class="contact-block">
+      <div>Njiro, Arusha, Tanzania</div>
+      <div><a href="tel:+255684694982">+255 684 694 982</a></div>
+      <div><a href="mailto:castomalimali@gmail.com">castomalimali@gmail.com</a></div>
+      <div>Tanzanian</div>
+    </div>
+  </header>
+
+  <!-- SUMMARY -->
+  <section>
+    <div class="sec-label">Profile</div>
+    <div class="sec-body">
+      <p class="summary">ICT professional with expertise in software development, system administration, and digital solutions. Experienced building web and mobile applications, managing ICT infrastructure, and providing technical support. Strong background in applying technology to solve real-world problems, with active involvement in developer communities and digital innovation initiatives.</p>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section>
+    <div class="sec-label">Experience</div>
+    <div class="sec-body">
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-role">Program Coordinator — ICT &amp; Innovation</span>
+          <span class="entry-period">Mar 2025 — Present</span>
+        </div>
+        <div class="entry-org">IAA Business Startup Center (IBSUC), Arusha</div>
+        <ul>
+          <li>Lead coordination of digital innovation and entrepreneurship programs</li>
+          <li>Support development of tech-based startup solutions</li>
+          <li>Facilitate training in digital tools, systems, and emerging technologies</li>
+          <li>Manage digital platforms and program-related ICT systems</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-role">IT Officer</span>
+          <span class="entry-period">Mar 2024 — Dec 2024</span>
+        </div>
+        <div class="entry-org">IAA SACCOS, Arusha</div>
+        <ul>
+          <li>Managed ICT infrastructure, systems maintenance, and troubleshooting</li>
+          <li>Ensured data security, backups, and system reliability</li>
+          <li>Provided user support, training, and technical assistance</li>
+          <li>Improved system performance and digital workflows</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-role">Freelance Software Developer</span>
+          <span class="entry-period">2022 — Present</span>
+        </div>
+        <div class="entry-org">Self-Employed</div>
+        <ul>
+          <li>Design and develop web applications using Laravel, WordPress, and Next.js</li>
+          <li>Build mobile applications using Flutter and Kotlin (Jetpack Compose)</li>
+          <li>Develop and integrate REST APIs and backend systems (Node.js)</li>
+          <li>Deploy, maintain, and optimize software systems</li>
+          <li>Provide ICT consultancy and system solutions for clients</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-role">IT Support &amp; Systems Assistant</span>
+          <span class="entry-period">Feb 2023 — Jul 2023</span>
+        </div>
+        <div class="entry-org">IAA Business Startup Center (IBSUC), Arusha</div>
+        <ul>
+          <li>Provided technical support for ICT systems and startup platforms</li>
+          <li>Assisted in system setup, maintenance, and troubleshooting</li>
+          <li>Supported digital training sessions and system usage</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-role">Volunteer — Technical Role</span>
+          <span class="entry-period">Apr 2024 — Present</span>
+        </div>
+        <div class="entry-org">Google Developer Groups (GDG), Arusha Chapter</div>
+        <ul>
+          <li>Facilitate training on web, mobile, and cloud technologies</li>
+          <li>Mentor developers in coding, debugging, and system design</li>
+          <li>Support organisation of technical workshops and hackathons</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section>
+    <div class="sec-label">Education</div>
+    <div class="sec-body">
+      <div class="edu-degree">Bachelor of Computer Science</div>
+      <div class="edu-inst">Institute of Accountancy Arusha (IAA)</div>
+      <div class="edu-year">2019 — 2022</div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <div class="sec-label">Skills</div>
+    <div class="sec-body">
+      <div class="skills-grid">
+        <div>
+          <div class="skill-group-title">Programming &amp; Dev</div>
+          <div class="skill-tags">
+            <span class="tag">PHP / Laravel</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">React</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Flutter</span>
+            <span class="tag">Kotlin</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group-title">Web &amp; Systems</div>
+          <div class="skill-tags">
+            <span class="tag">WordPress</span>
+            <span class="tag">REST API</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Git</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group-title">Design &amp; Tools</div>
+          <div class="skill-tags">
+            <span class="tag">Figma</span>
+            <span class="tag">Adobe XD</span>
+            <span class="tag">UI/UX</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group-title">ICT Infrastructure</div>
+          <div class="skill-tags">
+            <span class="tag">Sys. Admin</span>
+            <span class="tag">Data Security</span>
+            <span class="tag">Backups</span>
+            <span class="tag">Deployment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section>
+    <div class="sec-label">Certifications</div>
+    <div class="sec-body">
+      <ul class="cert-list">
+        <li><span>Digitalent Program — Software Development &amp; Agile</span><span class="cert-year">2022–2023</span></li>
+        <li><span>E-Governance Training — CDAC India &amp; NM-AIST</span><span class="cert-year">2022</span></li>
+        <li><span>Digify Skills Lab — Digital Economy Skills</span><span class="cert-year">2024</span></li>
+        <li><span>DSkills Program — Innovation &amp; Startup Development</span><span class="cert-year">2024</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- COMPETENCIES -->
+  <section>
+    <div class="sec-label">Competencies</div>
+    <div class="sec-body">
+      <div class="comp-list">
+        <span class="comp-item">Software Development &amp; System Design</span>
+        <span class="comp-item">ICT Infrastructure Management</span>
+        <span class="comp-item">Problem Solving &amp; Debugging</span>
+        <span class="comp-item">Technical Documentation</span>
+        <span class="comp-item">System Deployment &amp; Maintenance</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section>
+    <div class="sec-label">Languages</div>
+    <div class="sec-body">
+      <div class="lang-row">
+        <div class="lang-item">
+          <div class="lang-name">Swahili</div>
+          <div class="lang-level">Native</div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">English</div>
+          <div class="lang-level">Fluent</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-rule">References available upon request</div>
+
+</div>
+
+</body>
+</html>
