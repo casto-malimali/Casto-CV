@@ -20,7 +20,6 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { font-size: 15px; }
 
   body {
@@ -32,7 +31,6 @@
     min-height: 100vh;
   }
 
-  /* ── Print / Export ── */
   @media print {
     body { background: #fff; }
     .print-btn { display: none !important; }
@@ -40,7 +38,6 @@
     section { page-break-inside: avoid; }
   }
 
-  /* ── Layout ── */
   .page {
     max-width: 860px;
     margin: 0 auto;
@@ -48,11 +45,9 @@
     position: relative;
   }
 
-  /* ── Print Button ── */
   .print-btn {
     position: fixed;
-    top: 24px;
-    right: 24px;
+    top: 24px; right: 24px;
     background: var(--ink);
     color: var(--paper);
     border: none;
@@ -63,11 +58,11 @@
     padding: 10px 20px;
     cursor: pointer;
     z-index: 100;
-    transition: background 0.2s, color 0.2s;
+    transition: background 0.2s;
   }
   .print-btn:hover { background: var(--accent); }
 
-  /* ── Header ── */
+  /* Header */
   header {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -76,23 +71,14 @@
     border-bottom: 1.5px solid var(--ink);
     margin-bottom: 48px;
   }
-
-  .name-block {}
-
   .name {
     font-family: 'Cormorant Garamond', serif;
     font-weight: 300;
     font-size: 3.2rem;
     line-height: 1.05;
     letter-spacing: -0.01em;
-    color: var(--ink);
   }
-
-  .name em {
-    font-style: italic;
-    color: var(--accent);
-  }
-
+  .name em { font-style: italic; color: var(--accent); }
   .title-tag {
     font-family: 'DM Mono', monospace;
     font-size: 10.5px;
@@ -101,7 +87,6 @@
     color: var(--ink-muted);
     margin-top: 8px;
   }
-
   .contact-block {
     text-align: right;
     font-family: 'DM Mono', monospace;
@@ -109,7 +94,6 @@
     line-height: 1.9;
     color: var(--ink-soft);
   }
-
   .contact-block a {
     color: var(--ink-soft);
     text-decoration: none;
@@ -118,7 +102,7 @@
   }
   .contact-block a:hover { color: var(--accent); border-color: var(--accent); }
 
-  /* ── Sections ── */
+  /* Sections */
   section {
     display: grid;
     grid-template-columns: var(--col-left) 1fr;
@@ -128,18 +112,17 @@
     transform: translateY(14px);
     animation: fadeUp 0.5s ease forwards;
   }
+  section:nth-child(2)  { animation-delay: 0.05s; }
+  section:nth-child(3)  { animation-delay: 0.10s; }
+  section:nth-child(4)  { animation-delay: 0.15s; }
+  section:nth-child(5)  { animation-delay: 0.20s; }
+  section:nth-child(6)  { animation-delay: 0.25s; }
+  section:nth-child(7)  { animation-delay: 0.30s; }
+  section:nth-child(8)  { animation-delay: 0.35s; }
+  section:nth-child(9)  { animation-delay: 0.40s; }
+  section:nth-child(10) { animation-delay: 0.45s; }
 
-  section:nth-child(2) { animation-delay: 0.05s; }
-  section:nth-child(3) { animation-delay: 0.10s; }
-  section:nth-child(4) { animation-delay: 0.15s; }
-  section:nth-child(5) { animation-delay: 0.20s; }
-  section:nth-child(6) { animation-delay: 0.25s; }
-  section:nth-child(7) { animation-delay: 0.30s; }
-  section:nth-child(8) { animation-delay: 0.35s; }
-
-  @keyframes fadeUp {
-    to { opacity: 1; transform: translateY(0); }
-  }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
 
   .sec-label {
     font-family: 'DM Mono', monospace;
@@ -153,24 +136,12 @@
     align-self: start;
   }
 
-  .sec-body {}
-
-  /* ── Divider ── */
-  .sec-body + .sec-body,
+  /* Entries */
   .entry + .entry {
     margin-top: 24px;
     padding-top: 24px;
     border-top: 1px solid var(--rule);
   }
-
-  /* ── Summary ── */
-  .summary {
-    font-size: 1.05rem;
-    color: var(--ink-soft);
-    line-height: 1.75;
-  }
-
-  /* ── Experience entries ── */
   .entry-header {
     display: flex;
     justify-content: space-between;
@@ -178,14 +149,7 @@
     gap: 12px;
     flex-wrap: wrap;
   }
-
-  .entry-role {
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--ink);
-    letter-spacing: -0.01em;
-  }
-
+  .entry-role { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; }
   .entry-period {
     font-family: 'DM Mono', monospace;
     font-size: 10.5px;
@@ -193,19 +157,8 @@
     white-space: nowrap;
     letter-spacing: 0.05em;
   }
-
-  .entry-org {
-    font-size: 0.92rem;
-    font-style: italic;
-    color: var(--accent);
-    margin-bottom: 8px;
-  }
-
-  .entry ul {
-    list-style: none;
-    padding: 0;
-  }
-
+  .entry-org { font-size: 0.92rem; font-style: italic; color: var(--accent); margin-bottom: 8px; }
+  .entry ul { list-style: none; padding: 0; }
   .entry ul li {
     font-size: 0.93rem;
     color: var(--ink-soft);
@@ -213,7 +166,6 @@
     position: relative;
     margin-bottom: 3px;
   }
-
   .entry ul li::before {
     content: '—';
     position: absolute;
@@ -222,13 +174,37 @@
     font-size: 0.85rem;
   }
 
-  /* ── Skills ── */
+  /* Volunteer sub-groups */
+  .vol-group + .vol-group { margin-top: 14px; }
+  .vol-org-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+    margin-bottom: 5px;
+  }
+  .vol-org-name span {
+    color: var(--accent);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0;
+  }
+
+  /* Summary */
+  .summary { font-size: 1.05rem; color: var(--ink-soft); line-height: 1.75; }
+
+  /* Education */
+  .edu-degree { font-size: 1.05rem; font-weight: 600; }
+  .edu-inst { font-style: italic; color: var(--accent); font-size: 0.92rem; }
+  .edu-year { font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--ink-muted); }
+
+  /* Skills */
   .skills-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px 32px;
   }
-
   .skill-group-title {
     font-family: 'DM Mono', monospace;
     font-size: 10px;
@@ -237,13 +213,7 @@
     color: var(--ink-muted);
     margin-bottom: 6px;
   }
-
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tag {
     font-family: 'DM Mono', monospace;
     font-size: 10.5px;
@@ -253,15 +223,9 @@
     letter-spacing: 0.04em;
     transition: border-color 0.15s, color 0.15s;
   }
-
   .tag:hover { border-color: var(--accent); color: var(--accent); cursor: default; }
 
-  /* ── Education ── */
-  .edu-degree { font-size: 1.05rem; font-weight: 600; }
-  .edu-inst { font-style: italic; color: var(--accent); font-size: 0.92rem; }
-  .edu-year { font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--ink-muted); }
-
-  /* ── Certs ── */
+  /* Certifications */
   .cert-list { list-style: none; }
   .cert-list li {
     font-size: 0.93rem;
@@ -271,29 +235,14 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+    gap: 16px;
   }
   .cert-list li:last-child { border-bottom: none; }
-  .cert-year {
-    font-family: 'DM Mono', monospace;
-    font-size: 10.5px;
-    color: var(--ink-muted);
-  }
+  .cert-year { font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--ink-muted); flex-shrink: 0; }
 
-  /* ── Languages ── */
-  .lang-row {
-    display: flex;
-    gap: 32px;
-  }
-  .lang-item {}
-  .lang-name { font-weight: 600; font-size: 1rem; }
-  .lang-level { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ink-muted); letter-spacing: 0.12em; text-transform: uppercase; }
-
-  /* ── Competencies ── */
-  .comp-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 12px;
-  }
+  /* Competencies */
+  .comp-group + .comp-group { margin-top: 20px; }
+  .comp-list { display: flex; flex-wrap: wrap; gap: 8px 16px; }
   .comp-item {
     font-size: 0.92rem;
     color: var(--ink-soft);
@@ -304,14 +253,29 @@
   .comp-item::before {
     content: '';
     display: inline-block;
-    width: 4px;
-    height: 4px;
+    width: 4px; height: 4px;
     background: var(--accent);
     border-radius: 50%;
     flex-shrink: 0;
   }
 
-  /* ── Footer rule ── */
+  /* Initiative */
+  .initiative-title { font-size: 1.05rem; font-weight: 600; }
+  .initiative-sub { font-style: italic; color: var(--accent); font-size: 0.92rem; margin-bottom: 6px; }
+  .initiative-desc { font-size: 0.93rem; color: var(--ink-soft); }
+
+  /* Languages */
+  .lang-row { display: flex; gap: 32px; }
+  .lang-name { font-weight: 600; font-size: 1rem; }
+  .lang-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Footer */
   .footer-rule {
     margin-top: 48px;
     padding-top: 20px;
@@ -339,7 +303,7 @@
     <div class="contact-block">
       <div>Njiro, Arusha, Tanzania</div>
       <div><a href="tel:+255684694982">+255 684 694 982</a></div>
-      <div><a href="/cdn-cgi/l/email-protection#4e2d2f3d3a21232f2227232f22270e29232f2722602d2123"><span class="__cf_email__" data-cfemail="0d6e6c7e7962606c6164606c61644d6a606c6461236e6260">[email&#160;protected]</span></a></div>
+      <div><a href="mailto:castomalimali@gmail.com">castomalimali@gmail.com</a></div>
       <div>Tanzanian</div>
     </div>
   </header>
@@ -348,7 +312,7 @@
   <section>
     <div class="sec-label">Profile</div>
     <div class="sec-body">
-      <p class="summary">ICT professional with expertise in software development, system administration, and digital solutions. Experienced building web and mobile applications, managing ICT infrastructure, and providing technical support. Strong background in applying technology to solve real-world problems, with active involvement in developer communities and digital innovation initiatives.</p>
+      <p class="summary">ICT professional with a strong foundation in software development, digital systems, and innovation programs, complemented by active engagement in internet governance, policy awareness, and youth advocacy. Experienced in applying technology to solve community challenges, supporting multi-stakeholder collaboration, and promoting inclusive access to digital technologies. Demonstrates a growing focus on digital policy, internet governance processes, and the responsible use of emerging technologies in developing country contexts.</p>
     </div>
   </section>
 
@@ -364,10 +328,24 @@
         </div>
         <div class="entry-org">IAA Business Startup Center (IBSUC), Arusha</div>
         <ul>
-          <li>Lead coordination of digital innovation and entrepreneurship programs</li>
-          <li>Support development of tech-based startup solutions</li>
-          <li>Facilitate training in digital tools, systems, and emerging technologies</li>
-          <li>Manage digital platforms and program-related ICT systems</li>
+          <li>Coordinate digital innovation and entrepreneurship programs for students and startups</li>
+          <li>Facilitate training on ICT tools, digital systems, and emerging technologies</li>
+          <li>Support development of technology-driven startup solutions</li>
+          <li>Engage stakeholders across academia, private sector, and youth communities</li>
+          <li>Monitor, evaluate, and report program outcomes and impact</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-role">Food Systems Youth Leader — Digital &amp; Policy Engagement</span>
+          <span class="entry-period">Dec 2024 — Present</span>
+        </div>
+        <div class="entry-org">Tanzania Youth Alliance for Food Systems</div>
+        <ul>
+          <li>Promote youth participation in policy dialogue and digital inclusion initiatives</li>
+          <li>Coordinate community-based programs integrating technology and sustainability</li>
+          <li>Advocate for inclusive and technology-enabled development solutions</li>
         </ul>
       </div>
 
@@ -378,10 +356,9 @@
         </div>
         <div class="entry-org">IAA SACCOS, Arusha</div>
         <ul>
-          <li>Managed ICT infrastructure, systems maintenance, and troubleshooting</li>
-          <li>Ensured data security, backups, and system reliability</li>
-          <li>Provided user support, training, and technical assistance</li>
-          <li>Improved system performance and digital workflows</li>
+          <li>Managed ICT infrastructure, system maintenance, and troubleshooting</li>
+          <li>Ensured data security, system backups, and operational reliability</li>
+          <li>Provided user training and technical support</li>
         </ul>
       </div>
 
@@ -392,12 +369,43 @@
         </div>
         <div class="entry-org">Self-Employed</div>
         <ul>
-          <li>Design and develop web applications using Laravel, WordPress, and Next.js</li>
-          <li>Build mobile applications using Flutter and Kotlin (Jetpack Compose)</li>
-          <li>Develop and integrate REST APIs and backend systems (Node.js)</li>
-          <li>Deploy, maintain, and optimize software systems</li>
-          <li>Provide ICT consultancy and system solutions for clients</li>
+          <li>Develop web and mobile applications using Laravel, Next.js, Flutter, and Kotlin</li>
+          <li>Build and integrate backend systems and APIs (Node.js)</li>
+          <li>Deploy, maintain, and optimize digital platforms</li>
+          <li>Provide ICT consultancy and technical solutions</li>
         </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-role">Volunteer — Internet Governance &amp; Developer Community</span>
+          <span class="entry-period">2022 — Present</span>
+        </div>
+        <div class="entry-org" style="margin-bottom:12px;">Multiple Organisations</div>
+
+        <div class="vol-group">
+          <div class="vol-org-name"><span>Internet Governance Forum Tanzania</span> &nbsp;·&nbsp; 2023 – Present</div>
+          <ul>
+            <li>Support awareness on internet governance and digital policy issues</li>
+            <li>Promote youth engagement in multi-stakeholder discussions</li>
+          </ul>
+        </div>
+
+        <div class="vol-group">
+          <div class="vol-org-name"><span>Google Developer Groups (GDG), Arusha Chapter</span> &nbsp;·&nbsp; Apr 2024 – Present</div>
+          <ul>
+            <li>Facilitate training on AI, web, and mobile technologies</li>
+            <li>Mentor developers and support community growth</li>
+          </ul>
+        </div>
+
+        <div class="vol-group">
+          <div class="vol-org-name"><span>Chanya Change</span> &nbsp;·&nbsp; 2022 – Present</div>
+          <ul>
+            <li>Manage digital platforms and support ICT training for youth</li>
+            <li>Contribute to community outreach and digital advocacy</li>
+          </ul>
+        </div>
       </div>
 
       <div class="entry">
@@ -407,25 +415,21 @@
         </div>
         <div class="entry-org">IAA Business Startup Center (IBSUC), Arusha</div>
         <ul>
-          <li>Provided technical support for ICT systems and startup platforms</li>
-          <li>Assisted in system setup, maintenance, and troubleshooting</li>
-          <li>Supported digital training sessions and system usage</li>
+          <li>Provided technical support for ICT systems and startup programs</li>
+          <li>Assisted in system setup, maintenance, and training</li>
         </ul>
       </div>
 
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-role">Volunteer — Technical Role</span>
-          <span class="entry-period">Apr 2024 — Present</span>
-        </div>
-        <div class="entry-org">Google Developer Groups (GDG), Arusha Chapter</div>
-        <ul>
-          <li>Facilitate training on web, mobile, and cloud technologies</li>
-          <li>Mentor developers in coding, debugging, and system design</li>
-          <li>Support organisation of technical workshops and hackathons</li>
-        </ul>
-      </div>
+    </div>
+  </section>
 
+  <!-- KEY INITIATIVE -->
+  <section>
+    <div class="sec-label">Initiative</div>
+    <div class="sec-body">
+      <div class="initiative-title">Founder — Eco-Vusha</div>
+      <div class="initiative-sub">2024 — Present</div>
+      <p class="initiative-desc">Youth-led climate action initiative focused on plastic recycling, environmental awareness, and promoting sustainable practices through community engagement.</p>
     </div>
   </section>
 
@@ -445,7 +449,7 @@
     <div class="sec-body">
       <div class="skills-grid">
         <div>
-          <div class="skill-group-title">Programming &amp; Dev</div>
+          <div class="skill-group-title">Software Development</div>
           <div class="skill-tags">
             <span class="tag">PHP / Laravel</span>
             <span class="tag">JavaScript</span>
@@ -457,29 +461,22 @@
           </div>
         </div>
         <div>
-          <div class="skill-group-title">Web &amp; Systems</div>
+          <div class="skill-group-title">Systems &amp; Infrastructure</div>
           <div class="skill-tags">
-            <span class="tag">WordPress</span>
-            <span class="tag">REST API</span>
+            <span class="tag">ICT Infrastructure</span>
             <span class="tag">MySQL</span>
-            <span class="tag">Git</span>
+            <span class="tag">System Deployment</span>
+            <span class="tag">Maintenance</span>
           </div>
         </div>
         <div>
-          <div class="skill-group-title">Design &amp; Tools</div>
+          <div class="skill-group-title">Tools &amp; Platforms</div>
           <div class="skill-tags">
+            <span class="tag">Git</span>
             <span class="tag">Figma</span>
             <span class="tag">Adobe XD</span>
-            <span class="tag">UI/UX</span>
-          </div>
-        </div>
-        <div>
-          <div class="skill-group-title">ICT Infrastructure</div>
-          <div class="skill-tags">
-            <span class="tag">Sys. Admin</span>
-            <span class="tag">Data Security</span>
-            <span class="tag">Backups</span>
-            <span class="tag">Deployment</span>
+            <span class="tag">REST API</span>
+            <span class="tag">Cloud Tools</span>
           </div>
         </div>
       </div>
@@ -493,6 +490,7 @@
       <ul class="cert-list">
         <li><span>Digitalent Program — Software Development &amp; Agile</span><span class="cert-year">2022–2023</span></li>
         <li><span>E-Governance Training — CDAC India &amp; NM-AIST</span><span class="cert-year">2022</span></li>
+        <li><span>GIZ DIGEAT Design Thinking Workshop</span><span class="cert-year">2022</span></li>
         <li><span>Digify Skills Lab — Digital Economy Skills</span><span class="cert-year">2024</span></li>
         <li><span>DSkills Program — Innovation &amp; Startup Development</span><span class="cert-year">2024</span></li>
       </ul>
@@ -503,28 +501,40 @@
   <section>
     <div class="sec-label">Competencies</div>
     <div class="sec-body">
+
       <div class="comp-group">
         <div class="skill-group-title" style="margin-bottom:10px;">Technical</div>
         <div class="comp-list">
-          <span class="comp-item">Software Development &amp; System Design</span>
-          <span class="comp-item">ICT Infrastructure Management</span>
-          <span class="comp-item">API Development &amp; System Integration</span>
-          <span class="comp-item">Database Management &amp; System Deployment</span>
-          <span class="comp-item">Troubleshooting, Maintenance &amp; Technical Support</span>
+          <span class="comp-item">Software and Application Development</span>
+          <span class="comp-item">ICT Systems Management and Support</span>
+          <span class="comp-item">API Development and Integration</span>
+          <span class="comp-item">Digital Platform Development and Deployment</span>
         </div>
       </div>
-      <div class="comp-group" style="margin-top:18px;">
+
+      <div class="comp-group">
+        <div class="skill-group-title" style="margin-bottom:10px;">Policy, Advocacy &amp; Governance</div>
+        <div class="comp-list">
+          <span class="comp-item">Internet governance frameworks and multi-stakeholder processes</span>
+          <span class="comp-item">Digital policy analysis in developing country contexts</span>
+          <span class="comp-item">Youth advocacy and digital inclusion initiatives</span>
+          <span class="comp-item">Awareness and dialogue on access, inclusion, and responsible technology use</span>
+          <span class="comp-item">Translating technical knowledge into policy-relevant insights</span>
+          <span class="comp-item">Stakeholder coordination and public interest technology discussions</span>
+        </div>
+      </div>
+
+      <div class="comp-group">
         <div class="skill-group-title" style="margin-bottom:10px;">Soft Skills</div>
         <div class="comp-list">
-          <span class="comp-item">Effective Communication &amp; Technical Presentation</span>
-          <span class="comp-item">Problem Solving &amp; Analytical Thinking</span>
-          <span class="comp-item">Teamwork &amp; Collaboration in Multidisciplinary Environments</span>
-          <span class="comp-item">Adaptability &amp; Continuous Learning</span>
-          <span class="comp-item">Time Management &amp; Task Prioritisation</span>
-          <span class="comp-item">Leadership &amp; Initiative in Project Execution</span>
-          <span class="comp-item">Stakeholder Engagement &amp; Client Support</span>
+          <span class="comp-item">Communication and policy-oriented writing</span>
+          <span class="comp-item">Analytical thinking and problem solving</span>
+          <span class="comp-item">Teamwork and collaboration in diverse environments</span>
+          <span class="comp-item">Leadership and community engagement</span>
+          <span class="comp-item">Adaptability and continuous learning</span>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -540,3 +550,13 @@
         <div class="lang-item">
           <div class="lang-name">English</div>
           <div class="lang-level">Fluent</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-rule">References available upon request</div>
+
+</div>
+</body>
+</html>
